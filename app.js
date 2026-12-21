@@ -18,7 +18,7 @@ async function refreshSession(){
   $("sessionStatus").textContent = currentUser ? (currentUser.email || "Logged in") : "Guest";
   $("logoutBtn").hidden = !currentUser;
 }
-supabase.auth.onAuthStateChange((_event, session) => {
+$("signupBtn").addEventListener("click", async () => {
   currentUser = session?.user || null;
   $("sessionStatus").textContent = currentUser ? (currentUser.email || "Logged in") : "Guest";
   $("logoutBtn").hidden = !currentUser;
