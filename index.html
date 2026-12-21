@@ -1,1 +1,43 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ef5b2a"><title>Rasoi Rider | Bodeli</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"></head><body><header><div class="logo">🍲 <b>Rasoi Rider</b><small>Bodeli • Gujarat</small></div><span>हिंदी | English</span></header><main><section class="hero"><div><small>GOOD FOOD. FAST DELIVERY.</small><h1>आपका खाना,<br><em>आपके दरवाज़े पर।</em></h1><p>Bodeli और आसपास के गांवों में खाना ऑर्डर करें।</p></div><div class="food">🍛</div></section><p class="delivery">📍 Bodeli, Gujarat <b>Delivery ₹30 से शुरू</b></p><input id="search" placeholder="Restaurant या dish खोजें..."><h2>Restaurants near you</h2><div id="restaurants" class="grid"></div><h2>Your cart</h2><div class="cart"><div id="items">अभी cart खाली है।</div><b id="total">Total: ₹0</b><input id="name" placeholder="आपका नाम"><input id="phone" placeholder="मोबाइल नंबर"><textarea id="address" placeholder="पूरा delivery address"></textarea><select id="payment"><option value="COD">Cash on Delivery</option><option value="ONLINE">Online payment (अभी चालू नहीं)</option></select><button id="order">Place COD Demo Order</button><p id="message">यह शुरुआती demo है; order किसी restaurant को नहीं भेजा जाएगा।</p></div></main><footer>© Rasoi Rider • Bodeli, Gujarat</footer><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ef5b2a">
+  <title>Rasoi Rider | Bodeli</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="brand">🍲 <span>Rasoi Rider</span><small>Bodeli • Gujarat</small></div><span id="sessionStatus">Guest</span></header>
+<main>
+  <section class="hero"><div><p class="eyebrow">GOOD FOOD. FAST DELIVERY.</p><h1>आपका खाना,<br><em>आपके दरवाज़े पर।</em></h1><p>Bodeli और आसपास के गांवों में खाना ऑर्डर करें।</p></div><div class="food">🍛</div></section>
+  <section class="panel" id="authPanel">
+    <h2>Customer Login / Signup</h2>
+    <input id="fullName" placeholder="आपका नाम (Signup के लिए)">
+    <input id="email" type="email" autocomplete="email" placeholder="Email">
+    <input id="password" type="password" autocomplete="current-password" placeholder="Password (कम से कम 6 अक्षर)">
+    <div class="actions"><button id="signupBtn">Signup</button><button class="secondary" id="loginBtn">Login</button><button class="light" id="logoutBtn" hidden>Logout</button></div>
+    <p id="authMessage" class="message">ऑर्डर करने के लिए Login करें।</p>
+  </section>
+  <section>
+    <div class="sectionHead"><h2>Restaurants</h2><button class="light" id="refreshBtn">Refresh</button></div>
+    <div id="restaurants" class="grid"><p>Restaurants लोड हो रहे हैं...</p></div>
+  </section>
+  <section>
+    <h2 id="menuHeading">Food Menu</h2><div id="menu" class="grid"><p>Restaurant चुनें।</p></div>
+  </section>
+  <section class="panel">
+    <h2>Your Cart</h2><div id="cartItems">अभी cart खाली है।</div>
+    <div class="total" id="cartTotal">Food Total: ₹0</div>
+    <input id="phone" type="tel" placeholder="मोबाइल नंबर">
+    <textarea id="address" placeholder="पूरा delivery address"></textarea>
+    <p class="hint">शुरुआती COD checkout में delivery fee ₹30 रखी गई है। दूरी के अनुसार सही शुल्क और online payment अगली backend setting में जोड़ेंगे।</p>
+    <button id="placeOrderBtn">Place COD Order</button>
+    <p id="orderMessage" class="message">असली ऑर्डर के लिए Login और उपलब्ध Restaurant Menu जरूरी है।</p>
+  </section>
+</main>
+<footer>© Rasoi Rider • Bodeli, Gujarat</footer>
+</body></html>
